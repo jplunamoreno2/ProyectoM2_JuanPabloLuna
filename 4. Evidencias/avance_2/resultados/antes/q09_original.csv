@@ -1,0 +1,5 @@
+﻿vehicle_type,cantidad_vehiculos,viajes_totales,kilometros_totales,costo_total_mantenimiento,costo_por_km,costo_promedio_por_mantenimiento
+Motocicleta,20,1458,804497.81,965621546.43,1200.28,9445166.63
+Camión Grande,60,33132,628323284.86,513906905379.59,817.90,261180948.32
+Camión Mediano,51,26813,497724397.37,323054962858.37,649.06,196407046.75
+Van,69,38596,720143729.27,388669047896.80,539.71,174730854.43

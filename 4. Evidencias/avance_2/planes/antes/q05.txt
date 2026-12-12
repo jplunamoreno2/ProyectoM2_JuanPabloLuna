@@ -1,0 +1,28 @@
+-- Query 5: Conductores activos con cantidad de viajes completados
+-- Fase: antes
+
+Sort  (cost=3265.76..3266.07 rows=126 width=70) (actual time=44.308..44.318 rows=378.00 loops=1)
+  Sort Key: (sum(CASE WHEN ((t.status)::text = 'completed'::text) THEN 1 ELSE 0 END)) DESC
+  Sort Method: quicksort  Memory: 53kB
+  Buffers: shared hit=1036
+  ->  HashAggregate  (cost=3256.01..3261.36 rows=126 width=70) (actual time=44.156..44.225 rows=378.00 loops=1)
+        Group Key: d.driver_id
+        Filter: (count(t.trip_id) > 0)
+        Batches: 1  Memory Usage: 72kB
+        Buffers: shared hit=1036
+        ->  Hash Right Join  (cost=14.73..2311.01 rows=94500 width=36) (actual time=0.107..27.204 rows=100000.00 loops=1)
+              Hash Cond: (t.driver_id = d.driver_id)
+              Buffers: shared hit=1036
+              ->  Seq Scan on trips t  (cost=0.00..2031.00 rows=100000 width=18) (actual time=0.004..4.791 rows=100000.00 loops=1)
+                    Buffers: shared hit=1031
+              ->  Hash  (cost=10.00..10.00 rows=378 width=22) (actual time=0.098..0.099 rows=378.00 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 29kB
+                    Buffers: shared hit=5
+                    ->  Seq Scan on drivers d  (cost=0.00..10.00 rows=378 width=22) (actual time=0.011..0.056 rows=378.00 loops=1)
+                          Filter: ((status)::text = 'active'::text)
+                          Rows Removed by Filter: 22
+                          Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.194 ms
+Execution Time: 44.380 ms

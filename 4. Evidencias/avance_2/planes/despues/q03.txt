@@ -1,0 +1,12 @@
+-- Query 3: Total de viajes por estado
+-- Fase: despues
+
+GroupAggregate  (cost=0.29..2097.10 rows=1 width=18) (actual time=10.486..10.489 rows=2.00 loops=1)
+  Group Key: status
+  Buffers: shared hit=88
+  ->  Index Only Scan using idx_pi_trips_status on trips  (cost=0.29..1597.09 rows=100000 width=10) (actual time=0.009..4.554 rows=100000.00 loops=1)
+        Heap Fetches: 0
+        Index Searches: 1
+        Buffers: shared hit=88
+Planning Time: 0.087 ms
+Execution Time: 10.510 ms

@@ -1,0 +1,4 @@
+﻿desempeno,conductores,entregas,entregas_por_hora,pct_a_tiempo,retraso_promedio_min
+Alto,126,117249,0.71,92.35,10.0
+Medio,126,153875,0.7,91.41,10.6
+Bajo,126,128872,0.69,90.42,11.2

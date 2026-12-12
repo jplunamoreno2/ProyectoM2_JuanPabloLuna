@@ -1,0 +1,38 @@
+-- Query 4: Total de entregas por ciudad destino en los últimos 2 meses
+-- Fase: despues
+
+Sort  (cost=9219.00..9219.01 rows=5 width=57) (actual time=33.397..33.399 rows=5.00 loops=1)
+  Sort Key: (count(d.delivery_id)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=21321
+  ->  GroupAggregate  (cost=8857.38..9218.94 rows=5 width=57) (actual time=30.005..33.392 rows=5.00 loops=1)
+        Group Key: r.destination_city
+        Buffers: shared hit=21321
+        ->  Sort  (cost=8857.38..8929.68 rows=28920 width=23) (actual time=29.228..29.969 rows=28251.00 loops=1)
+              Sort Key: r.destination_city, t.trip_id
+              Sort Method: quicksort  Memory: 1997kB
+              Buffers: shared hit=21321
+              ->  Nested Loop  (cost=2.97..6714.44 rows=28920 width=23) (actual time=0.032..11.691 rows=28251.00 loops=1)
+                    Buffers: shared hit=21321
+                    ->  Hash Join  (cost=2.55..198.06 rows=7230 width=13) (actual time=0.028..1.409 rows=7052.00 loops=1)
+                          Hash Cond: (t.route_id = r.route_id)
+                          Buffers: shared hit=48
+                          ->  Index Only Scan using idx_pi_trips_departure_cover on trips t  (cost=0.42..175.35 rows=7230 width=8) (actual time=0.006..0.512 rows=7052.00 loops=1)
+                                Index Cond: (departure_datetime >= (CURRENT_DATE - '60 days'::interval))
+                                Heap Fetches: 0
+                                Index Searches: 1
+                                Buffers: shared hit=47
+                          ->  Hash  (cost=1.50..1.50 rows=50 width=13) (actual time=0.017..0.017 rows=50.00 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on routes r  (cost=0.00..1.50 rows=50 width=13) (actual time=0.008..0.012 rows=50.00 loops=1)
+                                      Buffers: shared hit=1
+                    ->  Index Only Scan using idx_pi_deliveries_trip_cover on deliveries d  (cost=0.42..0.86 rows=4 width=14) (actual time=0.001..0.001 rows=4.01 loops=7052)
+                          Index Cond: (trip_id = t.trip_id)
+                          Heap Fetches: 0
+                          Index Searches: 7052
+                          Buffers: shared hit=21273
+Planning:
+  Buffers: shared hit=18
+Planning Time: 0.260 ms
+Execution Time: 33.624 ms

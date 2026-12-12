@@ -1,0 +1,97 @@
+{
+  "generation_date": "2026-11-28T17:50:49.357403",
+  "reference_now": "2026-11-28T17:50:00",
+  "seed": 42,
+  "total_records": 505650,
+  "table_counts": {
+    "vehicles": 200,
+    "drivers": 400,
+    "routes": 50,
+    "trips": 100000,
+    "deliveries": 400000,
+    "maintenance": 5000
+  },
+  "target_counts": {
+    "vehicles": 200,
+    "drivers": 400,
+    "routes": 50,
+    "trips": 100000,
+    "deliveries": 400000,
+    "maintenance": 5000
+  },
+  "stats": {
+    "deliveries_per_trip": {
+      "avg": 4.0,
+      "min": 2,
+      "max": 6
+    },
+    "trips_by_status": {
+      "completed": 99999,
+      "in_progress": 1
+    },
+    "trips_by_vehicle_type": {
+      "Van": {
+        "vehicles": 69,
+        "trips": 38597,
+        "liters_per_100km": 12.36
+      },
+      "Camión Grande": {
+        "vehicles": 60,
+        "trips": 33132,
+        "liters_per_100km": 36.06
+      },
+      "Camión Mediano": {
+        "vehicles": 51,
+        "trips": 26813,
+        "liters_per_100km": 24.73
+      },
+      "Motocicleta": {
+        "vehicles": 20,
+        "trips": 1458,
+        "liters_per_100km": 4.12
+      }
+    },
+    "on_time_delivery_pct": 91.37,
+    "trips_with_shifted_departure": 13
+  },
+  "validations": {
+    "Conteo exacto - vehicles = 200": 0,
+    "Conteo exacto - drivers = 400": 0,
+    "Conteo exacto - routes = 50": 0,
+    "Conteo exacto - trips = 100,000": 0,
+    "Conteo exacto - deliveries = 400,000": 0,
+    "Conteo exacto - maintenance = 5,000": 0,
+    "Integridad referencial - Trips sin vehículo válido": 0,
+    "Integridad referencial - Trips sin conductor válido": 0,
+    "Integridad referencial - Trips sin ruta válida": 0,
+    "Integridad referencial - Deliveries sin trip válido": 0,
+    "Integridad referencial - Maintenance sin vehículo válido": 0,
+    "Consistencia temporal - Trips con arrival < departure": 0,
+    "Consistencia de estado - completed sin llegada o in_progress con llegada": 0,
+    "Viajes con salida en el futuro": 0,
+    "Consistencia de peso - Trips excediendo capacidad": 0,
+    "Conductor con viaje antes de su hire_date": 0,
+    "Conductor con licencia vencida en la fecha del viaje": 0,
+    "Conductor inactivo con viajes": 0,
+    "Vehículo con viaje antes de su acquisition_date": 0,
+    "Motocicletas en rutas de más de 200 km": 0,
+    "Vehículo con viajes superpuestos": 0,
+    "Conductor con viajes superpuestos": 0,
+    "Entregas sin tracking number": 0,
+    "Viajes sin entregas": 0,
+    "Entregas fuera del rango 2-6 por viaje": 0,
+    "Entrega con delivered_datetime antes de la salida del viaje": 0,
+    "Entrega con delivered_datetime después de la llegada del viaje": 0,
+    "Entrega programada antes de la salida del viaje": 0,
+    "Entrega en el futuro": 0,
+    "Estado de entrega inconsistente con delivered_datetime": 0,
+    "Entregas de viajes completados que siguen pending": 0,
+    "Suma de paquetes mayor al peso del viaje": 0,
+    "Dirección de entrega distinta a la ciudad destino": 0,
+    "Mantenimiento antes de la adquisición del vehículo": 0,
+    "Mantenimiento con fecha futura": 0,
+    "Próximo mantenimiento no posterior al actual": 0,
+    "Vehículos sin ningún mantenimiento": 0
+  },
+  "validations_passed": true
+}

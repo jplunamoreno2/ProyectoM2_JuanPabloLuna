@@ -1,0 +1,86 @@
+2026-11-28 17:50:21,925 - INFO - Conexión exitosa a PostgreSQL
+2026-11-28 17:50:21,925 - INFO - Vaciando tablas (TRUNCATE ... RESTART IDENTITY)...
+2026-11-28 17:50:21,979 - INFO - Generando 200 vehículos...
+2026-11-28 17:50:21,999 - INFO - 200 vehículos insertados
+2026-11-28 17:50:21,999 - INFO - Generando 400 conductores...
+2026-11-28 17:50:22,060 - INFO - 400 conductores insertados
+2026-11-28 17:50:22,061 - INFO - Generando 50 rutas...
+2026-11-28 17:50:22,067 - INFO - 50 rutas insertadas
+2026-11-28 17:50:22,067 - INFO - Generando 100,000 viajes...
+2026-11-28 17:50:24,008 - INFO -   Progreso: 20,000/100,000 trips insertados
+2026-11-28 17:50:24,808 - INFO -   Progreso: 40,000/100,000 trips insertados
+2026-11-28 17:50:25,598 - INFO -   Progreso: 60,000/100,000 trips insertados
+2026-11-28 17:50:26,395 - INFO -   Progreso: 80,000/100,000 trips insertados
+2026-11-28 17:50:27,198 - INFO -   Progreso: 100,000/100,000 trips insertados
+2026-11-28 17:50:27,198 - INFO - 100,000 viajes insertados (13 con salida corrida por falta de recursos libres)
+2026-11-28 17:50:27,219 - INFO - Generando 400,000 entregas...
+2026-11-28 17:50:33,850 - INFO -   Progreso: 50,000/400,000 deliveries insertados
+2026-11-28 17:50:35,559 - INFO -   Progreso: 100,000/400,000 deliveries insertados
+2026-11-28 17:50:37,167 - INFO -   Progreso: 150,000/400,000 deliveries insertados
+2026-11-28 17:50:38,795 - INFO -   Progreso: 200,000/400,000 deliveries insertados
+2026-11-28 17:50:40,417 - INFO -   Progreso: 250,000/400,000 deliveries insertados
+2026-11-28 17:50:42,009 - INFO -   Progreso: 300,000/400,000 deliveries insertados
+2026-11-28 17:50:43,642 - INFO -   Progreso: 350,000/400,000 deliveries insertados
+2026-11-28 17:50:45,190 - INFO -   Progreso: 400,000/400,000 deliveries insertados
+2026-11-28 17:50:45,190 - INFO - 400,000 entregas insertadas
+2026-11-28 17:50:45,288 - INFO - Generando 5,000 registros de mantenimiento...
+2026-11-28 17:50:47,421 - INFO - 5,000 mantenimientos insertados
+2026-11-28 17:50:47,422 - INFO - VALIDANDO CALIDAD DE DATOS...
+2026-11-28 17:50:47,423 - INFO -   [OK] Conteo exacto - vehicles = 200
+2026-11-28 17:50:47,423 - INFO -   [OK] Conteo exacto - drivers = 400
+2026-11-28 17:50:47,424 - INFO -   [OK] Conteo exacto - routes = 50
+2026-11-28 17:50:47,427 - INFO -   [OK] Conteo exacto - trips = 100,000
+2026-11-28 17:50:47,452 - INFO -   [OK] Conteo exacto - deliveries = 400,000
+2026-11-28 17:50:47,453 - INFO -   [OK] Conteo exacto - maintenance = 5,000
+2026-11-28 17:50:47,466 - INFO -   [OK] Integridad referencial - Trips sin vehículo válido
+2026-11-28 17:50:47,476 - INFO -   [OK] Integridad referencial - Trips sin conductor válido
+2026-11-28 17:50:47,489 - INFO -   [OK] Integridad referencial - Trips sin ruta válida
+2026-11-28 17:50:47,560 - INFO -   [OK] Integridad referencial - Deliveries sin trip válido
+2026-11-28 17:50:47,562 - INFO -   [OK] Integridad referencial - Maintenance sin vehículo válido
+2026-11-28 17:50:47,568 - INFO -   [OK] Consistencia temporal - Trips con arrival < departure
+2026-11-28 17:50:47,577 - INFO -   [OK] Consistencia de estado - completed sin llegada o in_progress con llegada
+2026-11-28 17:50:47,578 - INFO -   [OK] Viajes con salida en el futuro
+2026-11-28 17:50:47,597 - INFO -   [OK] Consistencia de peso - Trips excediendo capacidad
+2026-11-28 17:50:47,613 - INFO -   [OK] Conductor con viaje antes de su hire_date
+2026-11-28 17:50:47,629 - INFO -   [OK] Conductor con licencia vencida en la fecha del viaje
+2026-11-28 17:50:47,635 - INFO -   [OK] Conductor inactivo con viajes
+2026-11-28 17:50:47,650 - INFO -   [OK] Vehículo con viaje antes de su acquisition_date
+2026-11-28 17:50:47,657 - INFO -   [OK] Motocicletas en rutas de más de 200 km
+2026-11-28 17:50:47,736 - INFO -   [OK] Vehículo con viajes superpuestos
+2026-11-28 17:50:47,819 - INFO -   [OK] Conductor con viajes superpuestos
+2026-11-28 17:50:47,822 - INFO -   [OK] Entregas sin tracking number
+2026-11-28 17:50:47,970 - INFO -   [OK] Viajes sin entregas
+2026-11-28 17:50:48,053 - INFO -   [OK] Entregas fuera del rango 2-6 por viaje
+2026-11-28 17:50:48,123 - INFO -   [OK] Entrega con delivered_datetime antes de la salida del viaje
+2026-11-28 17:50:48,271 - INFO -   [OK] Entrega con delivered_datetime después de la llegada del viaje
+2026-11-28 17:50:48,402 - INFO -   [OK] Entrega programada antes de la salida del viaje
+2026-11-28 17:50:48,450 - INFO -   [OK] Entrega en el futuro
+2026-11-28 17:50:48,513 - INFO -   [OK] Estado de entrega inconsistente con delivered_datetime
+2026-11-28 17:50:48,648 - INFO -   [OK] Entregas de viajes completados que siguen pending
+2026-11-28 17:50:48,898 - INFO -   [OK] Suma de paquetes mayor al peso del viaje
+2026-11-28 17:50:49,013 - INFO -   [OK] Dirección de entrega distinta a la ciudad destino
+2026-11-28 17:50:49,014 - INFO -   [OK] Mantenimiento antes de la adquisición del vehículo
+2026-11-28 17:50:49,015 - INFO -   [OK] Mantenimiento con fecha futura
+2026-11-28 17:50:49,016 - INFO -   [OK] Próximo mantenimiento no posterior al actual
+2026-11-28 17:50:49,017 - INFO -   [OK] Vehículos sin ningún mantenimiento
+2026-11-28 17:50:49,017 - INFO - RESUMEN DE GENERACIÓN DE DATOS
+2026-11-28 17:50:49,017 - INFO - ==================================================
+2026-11-28 17:50:49,017 - INFO -   vehicles: 200 registros
+2026-11-28 17:50:49,018 - INFO -   drivers: 400 registros
+2026-11-28 17:50:49,018 - INFO -   routes: 50 registros
+2026-11-28 17:50:49,024 - INFO -   trips: 100,000 registros
+2026-11-28 17:50:49,048 - INFO -   deliveries: 400,000 registros
+2026-11-28 17:50:49,050 - INFO -   maintenance: 5,000 registros
+2026-11-28 17:50:49,050 - INFO -   TOTAL: 505,650 registros
+2026-11-28 17:50:49,178 - INFO -   Entregas por viaje: AVG=4.00, MIN=2, MAX=6
+2026-11-28 17:50:49,295 - INFO -   Viajes por tipo de vehículo:
+  vehicle_type  vehiculos  viajes litros_100km
+           Van         69   38597        12.36
+ Camión Grande         60   33132        36.06
+Camión Mediano         51   26813        24.73
+   Motocicleta         20    1458         4.12
+2026-11-28 17:50:49,357 - INFO -   Entregas a tiempo (<= 30 min de retraso): 91.37%
+2026-11-28 17:50:49,359 - INFO - Validaciones superadas: True
+2026-11-28 17:50:49,359 - INFO - Resumen guardado en C:\Users\ACER\OneDrive\Desktop\Estudio\Proyectos\Modulos\M2 - SQL\Proyecto Integrador\01_avance1_datos_sinteticos\evidencias\generation_summary.json
+2026-11-28 17:50:49,359 - INFO - Tiempo total: 0:00:27.602193
+2026-11-28 17:50:49,360 - INFO - Conexión cerrada

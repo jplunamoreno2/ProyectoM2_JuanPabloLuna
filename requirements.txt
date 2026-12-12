@@ -1,0 +1,10 @@
+psycopg2-binary
+pandas
+numpy
+faker
+tqdm
+matplotlib
+ipykernel
+snowflake-connector-python[pandas]>=4.4
+schedule
+boto3

@@ -1,0 +1,8 @@
+﻿Caso,Plantilla,Plantilla: respuesta,Mi versión,Mi versión: respuesta
+Entrega completada (invocación directa),200,"status=delivered, is_completed=True",200,"status=delivered, is_completed=True"
+Entrega pendiente (invocación directa),200,"status=pending, is_completed=False",200,"status=pending, is_completed=False"
+Entrega que no existe,404,Entrega no encontrada,404,Entrega no encontrada
+Sin delivery_id,400,delivery_id es requerido,400,delivery_id es requerido
+"Desde la app, por API Gateway",400,delivery_id es requerido,200,"status=delivered, is_completed=True"
+delivery_id como número (así está en PostgreSQL),500,An error occurred (ValidationException): The provided key element does not match the schema,200,"status=delivered, is_completed=True"
+Número de guía equivocado,200,"status=delivered, is_completed=True",200,"status=delivered, is_completed=True, tracking_match=False"

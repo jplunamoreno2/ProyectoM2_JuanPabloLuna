@@ -1,0 +1,76 @@
+-- Query 10: Ranking de conductores por eficiencia usando Window Functions
+-- Fase: antes
+
+Limit  (cost=17731.76..17731.81 rows=20 width=232) (actual time=96.420..96.426 rows=20.00 loops=1)
+  Buffers: shared hit=7446, temp read=402 written=403
+  ->  Sort  (cost=17731.76..17732.09 rows=133 width=232) (actual time=96.419..96.424 rows=20.00 loops=1)
+        Sort Key: (((((rank() OVER w3 + (rank() OVER w2)) + (rank() OVER w1)))::numeric / 3.0))
+        Sort Method: top-N heapsort  Memory: 32kB
+        Buffers: shared hit=7446, temp read=402 written=403
+        ->  WindowAgg  (cost=17723.91..17728.22 rows=133 width=232) (actual time=96.119..96.336 rows=366.00 loops=1)
+              Window: w3 AS (ORDER BY conductor_metricas.puntualidad_pct ROWS UNBOUNDED PRECEDING)
+              Storage: Memory  Maximum Storage: 17kB
+              Buffers: shared hit=7446, temp read=402 written=403
+              ->  Sort  (cost=17723.90..17724.23 rows=133 width=128) (actual time=96.115..96.135 rows=366.00 loops=1)
+                    Sort Key: conductor_metricas.puntualidad_pct DESC
+                    Sort Method: quicksort  Memory: 59kB
+                    Buffers: shared hit=7446, temp read=402 written=403
+                    ->  WindowAgg  (cost=17716.90..17719.21 rows=133 width=128) (actual time=95.916..96.042 rows=366.00 loops=1)
+                          Window: w2 AS (ORDER BY conductor_metricas.consumo_100km ROWS UNBOUNDED PRECEDING)
+                          Storage: Memory  Maximum Storage: 17kB
+                          Buffers: shared hit=7446, temp read=402 written=403
+                          ->  Sort  (cost=17716.88..17717.21 rows=133 width=120) (actual time=95.912..95.924 rows=366.00 loops=1)
+                                Sort Key: conductor_metricas.consumo_100km
+                                Sort Method: quicksort  Memory: 56kB
+                                Buffers: shared hit=7446, temp read=402 written=403
+                                ->  WindowAgg  (cost=17709.88..17712.19 rows=133 width=120) (actual time=95.726..95.838 rows=366.00 loops=1)
+                                      Window: w1 AS (ORDER BY conductor_metricas.entregas ROWS UNBOUNDED PRECEDING)
+                                      Storage: Memory  Maximum Storage: 17kB
+                                      Buffers: shared hit=7446, temp read=402 written=403
+                                      ->  Sort  (cost=17709.86..17710.19 rows=133 width=112) (actual time=95.714..95.731 rows=366.00 loops=1)
+                                            Sort Key: conductor_metricas.entregas DESC
+                                            Sort Method: quicksort  Memory: 53kB
+                                            Buffers: shared hit=7446, temp read=402 written=403
+                                            ->  Subquery Scan on conductor_metricas  (cost=16570.48..17705.17 rows=133 width=112) (actual time=76.577..95.659 rows=366.00 loops=1)
+                                                  Buffers: shared hit=7446, temp read=402 written=403
+                                                  ->  GroupAggregate  (cost=16570.48..17703.84 rows=133 width=130) (actual time=76.575..95.628 rows=366.00 loops=1)
+                                                        Group Key: d.driver_id
+                                                        Filter: (count(DISTINCT t.trip_id) >= 20)
+                                                        Rows Removed by Filter: 12
+                                                        Buffers: shared hit=7446, temp read=402 written=403
+                                                        ->  Sort  (cost=16570.48..16682.95 rows=44988 width=55) (actual time=76.505..80.954 rows=44945.00 loops=1)
+                                                              Sort Key: d.driver_id, t.trip_id
+                                                              Sort Method: external merge  Disk: 3216kB
+                                                              Buffers: shared hit=7446, temp read=402 written=403
+                                                              ->  Hash Join  (cost=504.03..13093.52 rows=44988 width=55) (actual time=29.344..54.021 rows=44945.00 loops=1)
+                                                                    Hash Cond: (t.route_id = r.route_id)
+                                                                    Buffers: shared hit=7446
+                                                                    ->  Hash Join  (cost=501.91..12963.29 rows=44988 width=52) (actual time=29.323..48.706 rows=44945.00 loops=1)
+                                                                          Hash Cond: (t.driver_id = d.driver_id)
+                                                                          Buffers: shared hit=7445
+                                                                          ->  Hash Right Join  (cost=487.91..12829.95 rows=44988 width=38) (actual time=29.243..43.038 rows=44945.00 loops=1)
+                                                                                Hash Cond: (del.trip_id = t.trip_id)
+                                                                                Buffers: shared hit=7440
+                                                                                ->  Seq Scan on deliveries del  (cost=0.00..11292.00 rows=400000 width=24) (actual time=0.009..13.509 rows=400000.00 loops=1)
+                                                                                      Buffers: shared hit=7292
+                                                                                ->  Hash  (cost=347.32..347.32 rows=11247 width=18) (actual time=2.419..2.420 rows=11237.00 loops=1)
+                                                                                      Buckets: 16384  Batches: 1  Memory Usage: 699kB
+                                                                                      Buffers: shared hit=148
+                                                                                      ->  Index Scan using idx_trips_departure on trips t  (cost=0.30..347.32 rows=11247 width=18) (actual time=0.012..1.411 rows=11237.00 loops=1)
+                                                                                            Index Cond: (departure_datetime >= (CURRENT_DATE - '3 mons'::interval))
+                                                                                            Index Searches: 1
+                                                                                            Buffers: shared hit=148
+                                                                          ->  Hash  (cost=9.00..9.00 rows=400 width=18) (actual time=0.078..0.079 rows=400.00 loops=1)
+                                                                                Buckets: 1024  Batches: 1  Memory Usage: 28kB
+                                                                                Buffers: shared hit=5
+                                                                                ->  Seq Scan on drivers d  (cost=0.00..9.00 rows=400 width=18) (actual time=0.008..0.037 rows=400.00 loops=1)
+                                                                                      Buffers: shared hit=5
+                                                                    ->  Hash  (cost=1.50..1.50 rows=50 width=11) (actual time=0.018..0.019 rows=50.00 loops=1)
+                                                                          Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                                                                          Buffers: shared hit=1
+                                                                          ->  Seq Scan on routes r  (cost=0.00..1.50 rows=50 width=11) (actual time=0.009..0.013 rows=50.00 loops=1)
+                                                                                Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=14
+Planning Time: 0.390 ms
+Execution Time: 104.203 ms

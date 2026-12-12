@@ -1,0 +1,10 @@
+﻿Alarma,Métrica,Condición,Por qué
+fleetlogix-verificar-entrega-errores,Lambda · Errors,Sum ≥ 1 en 1 × 5 min,La función falló al menos una vez en 5 minutos
+fleetlogix-calcular-eta-errores,Lambda · Errors,Sum ≥ 1 en 1 × 5 min,La función falló al menos una vez en 5 minutos
+fleetlogix-alerta-desvio-errores,Lambda · Errors,Sum ≥ 1 en 1 × 5 min,La función falló al menos una vez en 5 minutos
+fleetlogix-archivar-historico-errores,Lambda · Errors,Sum ≥ 1 en 1 × 5 min,La función falló al menos una vez en 5 minutos
+fleetlogix-lambda-throttles,Lambda · Throttles,Sum ≥ 1 en 1 × 5 min,AWS rechazó invocaciones por exceso de concurrencia: se pierden eventos de la app
+fleetlogix-api-5xx,ApiGateway · 5xx,Sum ≥ 5 en 1 × 5 min,La API devolvió 5 o más errores de servidor en 5 minutos: la app no puede reportar
+fleetlogix-alerta-desvio-duracion,Lambda · Duration,Average > 2000 en 3 × 5 min,La función de tiempo real tarda más de 2 s en promedio durante 15 minutos
+fleetlogix-rds-cpu,RDS · CPUUtilization,Average > 80 en 3 × 5 min,RDS al 80% de CPU por 15 minutos; en una t4g también gasta créditos de CPU
+fleetlogix-rds-disco,RDS · FreeStorageSpace,Minimum < 2 GB en 1 × 5 min,Quedan menos de 2 GB libres en la base

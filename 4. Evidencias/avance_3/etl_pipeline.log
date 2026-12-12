@@ -1,0 +1,337 @@
+2026-12-06 15:00:30,212 - INFO - ============================================================
+2026-12-06 15:00:30,212 - INFO - ETL FleetLogix - modo PRUEBA - lote 20261206150030
+2026-12-06 15:00:30,212 - INFO - ============================================================
+2026-12-06 15:00:30,366 - INFO - Conectado a PostgreSQL (fleetlogix)
+2026-12-06 15:00:30,366 - INFO - Extrayendo dimensiones de PostgreSQL...
+2026-12-06 15:00:32,405 - INFO -   vehicles       200 filas
+2026-12-06 15:00:32,405 - INFO -   drivers        400 filas
+2026-12-06 15:00:32,405 - INFO -   routes          50 filas
+2026-12-06 15:00:32,407 - INFO -   customers   19,494 filas
+2026-12-06 15:00:32,407 - INFO - Extrayendo entregas de viajes completados entre 1900-01-01 00:00:00 y 2026-12-06 15:00:30.366289...
+2026-12-06 15:00:35,751 - INFO -   Extraídas 399,996 entregas (4 más esperan a que su viaje termine)
+2026-12-06 15:00:35,870 - INFO - Transformando 399,996 entregas...
+2026-12-06 15:00:36,700 - INFO -   Transformadas 399,996 entregas válidas
+2026-12-06 15:00:36,703 - INFO - Modo prueba: no se carga nada en Snowflake
+2026-12-06 15:00:36,826 - INFO - Resumen guardado en C:\Users\ACER\OneDrive\Desktop\Estudio\Proyectos\Modulos\M2 - SQL\Proyecto Integrador\ProyectoM2_JuanPabloLuna\3. Documentación\evidencias\avance_3\prueba\resumen_prueba.json
+2026-12-06 15:00:36,826 - INFO - Conexiones cerradas
+2026-12-06 15:00:36,827 - INFO - ETL TERMINADO en 6.5 s | extraídas 399996 | rechazadas 0 | cargadas 0
+2026-12-06 18:51:37,931 - INFO - ============================================================
+2026-12-06 18:51:37,932 - INFO - ETL FleetLogix - modo COMPLETA - lote 20261206185137
+2026-12-06 18:51:37,932 - INFO - ============================================================
+2026-12-06 18:51:38,109 - INFO - Conectado a PostgreSQL (fleetlogix)
+2026-12-06 18:51:38,109 - INFO - Extrayendo dimensiones de PostgreSQL...
+2026-12-06 18:51:40,190 - INFO -   vehicles       200 filas
+2026-12-06 18:51:40,191 - INFO -   drivers        400 filas
+2026-12-06 18:51:40,191 - INFO -   routes          50 filas
+2026-12-06 18:51:40,191 - INFO -   customers   19,494 filas
+2026-12-06 18:51:40,191 - INFO - Extrayendo entregas de viajes completados entre 1900-01-01 00:00:00 y 2026-12-06 18:51:38.109905...
+2026-12-06 18:51:43,591 - INFO -   Extraídas 399,996 entregas (4 más esperan a que su viaje termine)
+2026-12-06 18:51:43,700 - INFO - Transformando 399,996 entregas...
+2026-12-06 18:51:44,444 - INFO -   Transformadas 399,996 entregas válidas
+2026-12-06 18:51:44,503 - INFO - Python connector starting v5.2.0
+2026-12-06 18:51:44,598 - INFO - pyarrow is installed (version: 26.0.1)
+2026-12-06 18:51:44,599 - INFO - pandas is installed (version: 3.0.6)
+2026-12-06 18:51:44,600 - INFO - numpy is installed (version: 2.5.3)
+2026-12-06 18:51:44,600 - INFO - tzlocal is not installed; tzlocal-based features will be unavailable
+2026-12-06 18:51:44,601 - INFO - sqlalchemy is not installed; sqlalchemy-based features will be unavailable
+2026-12-06 18:51:44,655 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-06 18:51:44,655 - INFO - Starting Snowflake login process
+2026-12-06 18:51:44,656 - INFO - Making Snowflake login request login_url=https://<CUENTA>.snowflakecomputing.com/session/v1/login-request
+2026-12-06 18:51:44,656 - INFO - outbound HTTP call method=POST path=/session/v1/login-request attempt=1
+2026-12-06 18:51:44,658 - INFO - outbound HTTP call method=PUT host=169.254.169.254 path=/latest/api/token
+2026-12-06 18:51:46,576 - INFO - Snowflake login completed successfully session_id=6556639257 session_validity_secs=3599 master_validity_secs=14399 session_params_count=52 server_version=10.43.102
+2026-12-06 18:51:46,594 - INFO - Executing sync query request_id=c100e3b4-42c4-4259-9bb3-5413d952303e
+2026-12-06 18:51:46,594 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:46,796 - INFO - Conectado a Snowflake (cuenta NW18763, rol SYSADMIN, warehouse FLEETLOGIX_WH)
+2026-12-06 18:51:46,797 - INFO - Subiendo datos a tablas temporales de Snowflake...
+2026-12-06 18:51:46,799 - INFO - Executing sync query request_id=fefa1fc1-7cb7-4cd1-899c-0cec53f1510c
+2026-12-06 18:51:46,799 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:47,249 - INFO - Executing sync query request_id=3b2f1288-35f5-4aaa-9e46-62133d160127
+2026-12-06 18:51:47,249 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:47,491 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-06 18:51:47,501 - INFO - outbound HTTP call method=PUT host=sfc-br-ds1-12-customer-stage.s3.sa-east-1.amazonaws.com path=/un8e2000-s/stages/efdda8ee-ba76-4627-9c62-9f4d30881460/file0.txt
+2026-12-06 18:51:48,002 - INFO - HTTP response status=200
+2026-12-06 18:51:48,004 - INFO - Executing sync query request_id=e26eaf06-1038-41c3-9401-428fcb8ad4f3
+2026-12-06 18:51:48,004 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:48,234 - INFO - Executing sync query request_id=09425bb7-6384-4840-a033-866cea2b4527
+2026-12-06 18:51:48,234 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:49,022 - INFO - Executing sync query request_id=a9cf2665-39fd-4b97-9fcd-902b818f757b
+2026-12-06 18:51:49,022 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:49,353 - INFO - Executing sync query request_id=eeb06687-0ebf-4e81-87b1-ea1da0f6bd57
+2026-12-06 18:51:49,354 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:50,478 - INFO - Executing sync query request_id=6c63178d-19be-4ee5-a87c-963229c56bad
+2026-12-06 18:51:50,479 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:50,677 - INFO - Executing sync query request_id=3dd24ab3-7e7f-4194-8949-74764e2e94fe
+2026-12-06 18:51:50,677 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:50,959 - INFO -   STG_VEHICLE           200 filas en staging
+2026-12-06 18:51:50,961 - INFO - Executing sync query request_id=62fcc4e0-bcc6-4e4f-927b-133d754f2c82
+2026-12-06 18:51:50,961 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:51,207 - INFO - Executing sync query request_id=44061b9a-8ca1-4d62-a7b3-83bb0e738b7a
+2026-12-06 18:51:51,207 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:51,457 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-06 18:51:51,467 - INFO - outbound HTTP call method=PUT host=sfc-br-ds1-12-customer-stage.s3.sa-east-1.amazonaws.com path=/un8e2000-s/stages/46dd5d0b-a0b5-4bb6-bd29-cad4141ce803/file0.txt
+2026-12-06 18:51:52,086 - INFO - HTTP response status=200
+2026-12-06 18:51:52,088 - INFO - Executing sync query request_id=55b72f65-fb1e-4b98-813b-a3f2739dc3f6
+2026-12-06 18:51:52,089 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:52,289 - INFO - Executing sync query request_id=7b413262-0f39-441b-b25d-08840f505d9b
+2026-12-06 18:51:52,290 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:52,634 - INFO - Executing sync query request_id=a3906c2c-b7a6-4bf2-aa39-6df233b4196e
+2026-12-06 18:51:52,635 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:52,992 - INFO - Executing sync query request_id=b8050609-dec8-438a-9130-de3409487ef0
+2026-12-06 18:51:52,992 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:54,598 - INFO - Executing sync query request_id=e6a72a53-49e0-4974-a9b9-bffb201d67e3
+2026-12-06 18:51:54,598 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:54,790 - INFO - Executing sync query request_id=44c919c3-9dee-4e12-a5f8-ff06a2607e53
+2026-12-06 18:51:54,790 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:55,015 - INFO -   STG_DRIVER            400 filas en staging
+2026-12-06 18:51:55,016 - INFO - Executing sync query request_id=3680cbe2-4c17-4315-beaa-fb78f607e152
+2026-12-06 18:51:55,016 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:55,262 - INFO - Executing sync query request_id=98edbe5c-d832-47ef-80bd-6a115e132c5d
+2026-12-06 18:51:55,262 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:55,505 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-06 18:51:55,515 - INFO - outbound HTTP call method=PUT host=sfc-br-ds1-12-customer-stage.s3.sa-east-1.amazonaws.com path=/un8e2000-s/stages/53bdade3-85c2-4c24-9977-e8515a2aa4dc/file0.txt
+2026-12-06 18:51:56,002 - INFO - HTTP response status=200
+2026-12-06 18:51:56,004 - INFO - Executing sync query request_id=54952170-803d-4bbf-8a2c-5085eeec2c0f
+2026-12-06 18:51:56,004 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:56,203 - INFO - Executing sync query request_id=3e308dab-cf77-4dbc-8f08-437717c3f888
+2026-12-06 18:51:56,203 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:56,562 - INFO - Executing sync query request_id=847591bf-16f6-443d-9cf1-310a8e473c9b
+2026-12-06 18:51:56,562 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:56,931 - INFO - Executing sync query request_id=1f5ab6e2-0571-4c03-9a9b-9ba4d73dfd18
+2026-12-06 18:51:56,931 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:57,915 - INFO - Executing sync query request_id=99745cf5-d887-4a45-b25c-ebf5f4649a06
+2026-12-06 18:51:57,915 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:58,103 - INFO - Executing sync query request_id=09e13661-1cf5-4ac8-806c-3f31b6d3ca8c
+2026-12-06 18:51:58,104 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:58,329 - INFO -   STG_ROUTE              50 filas en staging
+2026-12-06 18:51:58,330 - INFO - Executing sync query request_id=b7d48ad9-c769-428f-a6be-d8a29d54b945
+2026-12-06 18:51:58,331 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:58,678 - INFO - Executing sync query request_id=446a8b9e-8b09-4743-ab12-54d2eaef9c7f
+2026-12-06 18:51:58,678 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:51:58,931 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-06 18:51:58,941 - INFO - outbound HTTP call method=PUT host=sfc-br-ds1-12-customer-stage.s3.sa-east-1.amazonaws.com path=/un8e2000-s/stages/a43e0ca6-708e-4b12-ae84-3c84e17d7123/file0.txt
+2026-12-06 18:51:59,970 - INFO - HTTP response status=200
+2026-12-06 18:51:59,971 - INFO - Executing sync query request_id=5748b75d-193d-4d42-9a93-3929020f1c5d
+2026-12-06 18:51:59,971 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:00,174 - INFO - Executing sync query request_id=c0c5ffa7-1a9a-4f94-b9b8-970644f70b05
+2026-12-06 18:52:00,175 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:00,526 - INFO - Executing sync query request_id=8d8f031b-94a5-4d05-bafe-ec425bb752c7
+2026-12-06 18:52:00,526 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:00,878 - INFO - Executing sync query request_id=3b78feb3-42aa-4730-bd9a-f370623c8ec0
+2026-12-06 18:52:00,878 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:01,936 - INFO - Executing sync query request_id=ab8ecdf4-5ef8-4f5a-a37a-beeb3e7689e9
+2026-12-06 18:52:01,936 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:02,126 - INFO - Executing sync query request_id=bb94ae6d-414f-410e-b524-ff758107ed9f
+2026-12-06 18:52:02,126 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:02,375 - INFO -   STG_CUSTOMER       19,494 filas en staging
+2026-12-06 18:52:02,377 - INFO - Executing sync query request_id=74a0a0f1-5605-4351-9227-4e52577fb552
+2026-12-06 18:52:02,377 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:02,638 - INFO - Executing sync query request_id=f896a0e0-97d0-45ab-a3c4-d9b3d7aef5d2
+2026-12-06 18:52:02,638 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:02,894 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-06 18:52:02,905 - INFO - outbound HTTP call method=PUT host=sfc-br-ds1-12-customer-stage.s3.sa-east-1.amazonaws.com path=/un8e2000-s/stages/d1b1dd72-24cb-4fd2-837c-8ed30d194604/file0.txt
+2026-12-06 18:52:03,508 - INFO - HTTP response status=200
+2026-12-06 18:52:03,510 - INFO - Executing sync query request_id=15704b7f-cb29-48fb-ac42-351ab1b933c4
+2026-12-06 18:52:03,510 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:03,704 - INFO - Executing sync query request_id=932c1dd1-f9f7-4ef3-8304-20c5d4c58c8d
+2026-12-06 18:52:03,704 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:04,051 - INFO - Executing sync query request_id=5a4e025d-a066-438d-be33-4c0b51da00ba
+2026-12-06 18:52:04,051 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:04,387 - INFO - Executing sync query request_id=af9edf62-3aaa-4f18-9c15-0a67ba5ef5f8
+2026-12-06 18:52:04,387 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:05,381 - INFO - Executing sync query request_id=21182a86-a668-4640-b227-0b6560e5fb9e
+2026-12-06 18:52:05,381 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:05,573 - INFO - Executing sync query request_id=69c42c6d-461e-45c4-9fb0-91d9ff78f724
+2026-12-06 18:52:05,573 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:05,811 - INFO -   STG_DATE            1,461 filas en staging
+2026-12-06 18:52:05,812 - INFO - Executing sync query request_id=59edfab9-919c-4288-945c-9a78f1288de5
+2026-12-06 18:52:05,812 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:06,076 - INFO - Executing sync query request_id=4fd0d7a0-175e-4931-8a67-51ac047dade8
+2026-12-06 18:52:06,076 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:06,344 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-06 18:52:06,353 - INFO - outbound HTTP call method=PUT host=sfc-br-ds1-12-customer-stage.s3.sa-east-1.amazonaws.com path=/un8e2000-s/stages/57238190-c0d3-47df-b4f9-1add15d86222/file0.txt
+2026-12-06 18:52:06,983 - INFO - HTTP response status=200
+2026-12-06 18:52:06,985 - INFO - Executing sync query request_id=c57be223-e6ed-428b-82d1-351a6070e1b4
+2026-12-06 18:52:06,985 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:07,182 - INFO - Executing sync query request_id=3b06e74d-1c6a-4f7b-8be6-25e363500a04
+2026-12-06 18:52:07,183 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:07,537 - INFO - Executing sync query request_id=f3edbb2d-53b1-4ce1-aba9-3546a76b07fd
+2026-12-06 18:52:07,538 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:07,873 - INFO - Executing sync query request_id=6c2c2a01-5092-4769-bee3-4e497feaa924
+2026-12-06 18:52:07,874 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:08,857 - INFO - Executing sync query request_id=049b1abb-7161-40ce-b40b-876ff8415302
+2026-12-06 18:52:08,857 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:09,048 - INFO - Executing sync query request_id=a6dde04c-793e-432e-be34-2cefbf81a1de
+2026-12-06 18:52:09,048 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:09,283 - INFO -   STG_TIME            1,440 filas en staging
+2026-12-06 18:52:09,318 - INFO - Executing sync query request_id=362c54ab-7bea-41d4-a161-25529c55d521
+2026-12-06 18:52:09,319 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:14,517 - INFO - Executing sync query request_id=6633af94-6d63-4665-b145-518e5372e92d
+2026-12-06 18:52:14,517 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:14,767 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-06 18:52:14,788 - INFO - outbound HTTP call method=PUT host=sfc-br-ds1-12-customer-stage.s3.sa-east-1.amazonaws.com path=/un8e2000-s/stages/a685f4d3-434d-4331-b454-383a5652bb0d/file0.txt
+2026-12-06 18:52:18,026 - INFO - HTTP response status=200
+2026-12-06 18:52:18,029 - INFO - Executing sync query request_id=6dbbff3f-10cc-4b8e-8dab-5caa02cfd344
+2026-12-06 18:52:18,029 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:18,334 - INFO - Executing sync query request_id=21f054cf-1176-4184-96cf-9f66044cb037
+2026-12-06 18:52:18,334 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:18,826 - INFO - Executing sync query request_id=e12ccc90-7ac9-4361-a5f9-e2033eb747ee
+2026-12-06 18:52:18,826 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:19,185 - INFO - Executing sync query request_id=2ebc367d-a905-4478-8d37-89aa9e512529
+2026-12-06 18:52:19,186 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:25,394 - INFO - Executing sync query request_id=7741ef3f-71dc-4089-898c-f6a326863a9b
+2026-12-06 18:52:25,395 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:25,585 - INFO - Executing sync query request_id=7af636f5-ce19-49aa-93b2-147576391070
+2026-12-06 18:52:25,585 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:25,827 - INFO -   STG_DELIVERIES    399,996 filas en staging
+2026-12-06 18:52:25,832 - INFO - Cargando el modelo estrella (una transacción)...
+2026-12-06 18:52:25,832 - INFO - Executing sync query request_id=8550ea80-5fec-496f-bb7d-c4b7971520e1
+2026-12-06 18:52:25,832 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:26,052 - INFO - Executing sync query request_id=34c4955b-3471-45d5-b1ef-723e58d56fe3
+2026-12-06 18:52:26,052 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:26,430 - INFO -   vaciada agg_daily_deliveries                         0
+2026-12-06 18:52:26,430 - INFO - Executing sync query request_id=fbe64338-6e3d-41be-b0e7-cdb3d5df947b
+2026-12-06 18:52:26,431 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:26,777 - INFO -   vaciada fact_deliveries                              0
+2026-12-06 18:52:26,777 - INFO - Executing sync query request_id=df770aff-8958-4f9d-8888-2c3933a12ea3
+2026-12-06 18:52:26,777 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:27,101 - INFO -   vaciada dim_vehicle                                  0
+2026-12-06 18:52:27,101 - INFO - Executing sync query request_id=c56a6275-7e21-4365-8162-7a775e19a465
+2026-12-06 18:52:27,101 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:27,441 - INFO -   vaciada dim_driver                                   0
+2026-12-06 18:52:27,442 - INFO - Executing sync query request_id=9de3422e-0509-41a8-8114-27654f52842d
+2026-12-06 18:52:27,442 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:27,750 - INFO -   vaciada dim_route                                    0
+2026-12-06 18:52:27,751 - INFO - Executing sync query request_id=a9a5d206-2a7e-46d4-9fdc-4b2aeb863cd0
+2026-12-06 18:52:27,751 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:28,077 - INFO -   vaciada dim_customer                                 0
+2026-12-06 18:52:28,077 - INFO - Executing sync query request_id=e272df18-fcfb-4b87-9de4-1031dbad8b0a
+2026-12-06 18:52:28,077 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:28,739 - INFO -   dim_date: días nuevos                            1,461
+2026-12-06 18:52:28,739 - INFO - Executing sync query request_id=e2f65921-6b45-497c-9fff-cdfc7559653d
+2026-12-06 18:52:28,740 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:29,344 - INFO -   dim_time: minutos nuevos                         1,440
+2026-12-06 18:52:29,344 - INFO - Executing sync query request_id=9c6d17d4-7fc7-4c2c-bea5-36a4f20fee50
+2026-12-06 18:52:29,344 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:29,956 - INFO -   dim_route: insertadas/actualizadas                  50
+2026-12-06 18:52:29,957 - INFO - Executing sync query request_id=c2dc1063-f785-4fdf-b19e-7804fbea4aeb
+2026-12-06 18:52:29,957 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:30,686 - INFO -   dim_customer: insertadas/actualizadas           19,494
+2026-12-06 18:52:30,687 - INFO - Executing sync query request_id=2bc719b5-8bb6-43f3-8739-1b54b3ec6c36
+2026-12-06 18:52:30,687 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:31,103 - INFO - Executing sync query request_id=cbf6c033-6797-420d-a330-b2063874e40e
+2026-12-06 18:52:31,103 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:31,446 - INFO - Executing sync query request_id=e0f09b65-be6b-43ed-ad0c-5c4eef28edda
+2026-12-06 18:52:31,447 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:31,998 - INFO - Executing sync query request_id=3d847150-007b-4d08-a8e1-d8a080dcdb6c
+2026-12-06 18:52:31,998 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:32,466 - INFO -   dim_vehicle      {'corregidas_hoy': 0, 'versiones_cerradas': 0, 'versiones_nuevas': 200, 'actualizadas_tipo1': 0}
+2026-12-06 18:52:32,466 - INFO - Executing sync query request_id=0da57951-2287-49de-aaa1-c6fa7a24731f
+2026-12-06 18:52:32,466 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:32,884 - INFO - Executing sync query request_id=1c98a0f9-40d6-482a-96c2-9ed1e6ac782b
+2026-12-06 18:52:32,885 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:33,224 - INFO - Executing sync query request_id=e425e7fe-fc6b-46fd-90e6-6d9f5bf04a25
+2026-12-06 18:52:33,224 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:33,780 - INFO - Executing sync query request_id=42b70102-8703-4118-ac41-872058f8368b
+2026-12-06 18:52:33,780 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:34,214 - INFO -   dim_driver       {'corregidas_hoy': 0, 'versiones_cerradas': 0, 'versiones_nuevas': 400, 'actualizadas_tipo1': 0}
+2026-12-06 18:52:34,215 - INFO - Executing sync query request_id=2ebc7c9c-62eb-443d-9fbf-bf905af848d0
+2026-12-06 18:52:34,215 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:34,834 - INFO - Executing sync query request_id=b6d51e89-f869-44ca-8bde-e731c88d78dc
+2026-12-06 18:52:34,835 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:36,660 - INFO -   fact_deliveries: entregas insertadas           399,996
+2026-12-06 18:52:36,661 - INFO - Executing sync query request_id=3cc7224e-2a2a-4ce9-aa16-88d2bba3baba
+2026-12-06 18:52:36,661 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:37,652 - INFO -   agg_daily_deliveries: días recalculados            731
+2026-12-06 18:52:37,652 - INFO - Executing sync query request_id=b09007f5-d138-4359-ac58-c0bf6b53e371
+2026-12-06 18:52:37,652 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:38,755 - INFO - Transacción confirmada (COMMIT)
+2026-12-06 18:52:38,757 - INFO - Executing sync query request_id=cdc2dad2-17de-4b71-955f-c4804964406d
+2026-12-06 18:52:38,757 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-06 18:52:39,434 - INFO - Resumen guardado en C:\Users\ACER\OneDrive\Desktop\Estudio\Proyectos\Modulos\M2 - SQL\Proyecto Integrador\ProyectoM2_JuanPabloLuna\3. Documentación\evidencias\avance_3\cargas\resumen_20261206185137.json
+2026-12-06 18:52:39,437 - INFO - Closing connection
+2026-12-06 18:52:39,437 - INFO - Sending logout: auto-detection found no running async queries
+2026-12-06 18:52:39,581 - INFO - Initiating session logout
+2026-12-06 18:52:39,581 - INFO - outbound HTTP call method=POST path=/session attempt=1
+2026-12-06 18:52:39,739 - INFO - Session logout completed successfully
+2026-12-06 18:52:39,739 - INFO - Logout completed successfully
+2026-12-06 18:52:39,739 - INFO - Connection closed successfully
+2026-12-06 18:52:39,739 - INFO - Conexiones cerradas
+2026-12-06 18:52:39,740 - INFO - ETL TERMINADO en 60.8 s | extraídas 399996 | rechazadas 0 | cargadas 399996
+2026-12-06 19:00:27,692 - INFO - ============================================================
+2026-12-06 19:00:27,692 - INFO - ETL FleetLogix - modo DIARIA - lote 20261206190027
+2026-12-06 19:00:27,692 - INFO - ============================================================
+2026-12-06 19:00:27,751 - INFO - Conectado a PostgreSQL (fleetlogix)
+2026-12-06 19:00:32,264 - INFO - Conectado a Snowflake (cuenta NW18763, rol SYSADMIN, warehouse FLEETLOGIX_WH)
+2026-12-06 19:00:32,525 - INFO - Extrayendo dimensiones de PostgreSQL...
+2026-12-06 19:00:34,558 - INFO -   vehicles       200 filas
+2026-12-06 19:00:34,558 - INFO -   drivers        400 filas
+2026-12-06 19:00:34,558 - INFO -   routes          50 filas
+2026-12-06 19:00:34,558 - INFO -   customers   19,494 filas
+2026-12-06 19:00:34,558 - INFO - Extrayendo entregas de viajes completados entre 2026-11-27 16:04:19.646555 y 2026-12-06 19:00:27.751472...
+2026-12-06 19:00:34,668 - INFO -   Extraídas 452 entregas (4 más esperan a que su viaje termine)
+2026-12-06 19:00:34,756 - INFO - Transformando 452 entregas...
+2026-12-06 19:00:34,779 - INFO -   Transformadas 452 entregas válidas
+2026-12-06 19:00:34,779 - INFO - Subiendo datos a tablas temporales de Snowflake...
+2026-12-06 19:00:39,205 - INFO -   STG_VEHICLE           200 filas en staging
+2026-12-06 19:00:42,847 - INFO -   STG_DRIVER            400 filas en staging
+2026-12-06 19:00:46,293 - INFO -   STG_ROUTE              50 filas en staging
+2026-12-06 19:00:50,595 - INFO -   STG_CUSTOMER       19,494 filas en staging
+2026-12-06 19:00:54,332 - INFO -   STG_DATE            1,461 filas en staging
+2026-12-06 19:00:58,564 - INFO -   STG_TIME            1,440 filas en staging
+2026-12-06 19:01:02,138 - INFO -   STG_DELIVERIES        452 filas en staging
+2026-12-06 19:01:02,139 - INFO - Cargando el modelo estrella (una transacción)...
+2026-12-06 19:01:03,109 - INFO -   dim_date: días nuevos                                0
+2026-12-06 19:01:03,753 - INFO -   dim_time: minutos nuevos                             0
+2026-12-06 19:01:04,786 - INFO -   dim_route: insertadas/actualizadas                   0
+2026-12-06 19:01:05,853 - INFO -   dim_customer: insertadas/actualizadas                0
+2026-12-06 19:01:08,002 - INFO -   dim_vehicle      {'corregidas_hoy': 0, 'versiones_cerradas': 0, 'versiones_nuevas': 0, 'actualizadas_tipo1': 0}
+2026-12-06 19:01:10,071 - INFO -   dim_driver       {'corregidas_hoy': 0, 'versiones_cerradas': 0, 'versiones_nuevas': 0, 'actualizadas_tipo1': 0}
+2026-12-06 19:01:11,961 - INFO -   fact_deliveries: entregas insertadas                 0
+2026-12-06 19:01:12,772 - INFO -   agg_daily_deliveries: días recalculados              0
+2026-12-06 19:01:13,819 - INFO - Transacción confirmada (COMMIT)
+2026-12-06 19:01:14,414 - INFO - Resumen guardado en C:\Users\ACER\OneDrive\Desktop\Estudio\Proyectos\Modulos\M2 - SQL\Proyecto Integrador\ProyectoM2_JuanPabloLuna\3. Documentación\evidencias\avance_3\cargas\resumen_20261206190027.json
+2026-12-06 19:01:14,741 - INFO - Conexiones cerradas
+2026-12-06 19:01:14,741 - INFO - ETL TERMINADO en 46.1 s | extraídas 452 | rechazadas 0 | cargadas 0
+2026-12-06 19:38:29,931 - INFO - ETL programado todos los días a las 02:00. Ctrl+C para detener.
+2026-12-06 19:38:29,931 - INFO - ============================================================
+2026-12-06 19:38:29,932 - INFO - ETL FleetLogix - modo DIARIA - lote 20261206193829
+2026-12-06 19:38:29,932 - INFO - ============================================================
+2026-12-06 19:38:29,988 - INFO - Conectado a PostgreSQL (fleetlogix)
+2026-12-06 19:38:32,413 - INFO - Conectado a Snowflake (cuenta NW18763, rol SYSADMIN, warehouse FLEETLOGIX_WH)
+2026-12-06 19:38:32,744 - INFO - Extrayendo dimensiones de PostgreSQL...
+2026-12-06 19:38:34,664 - INFO -   vehicles       200 filas
+2026-12-06 19:38:34,664 - INFO -   drivers        400 filas
+2026-12-06 19:38:34,664 - INFO -   routes          50 filas
+2026-12-06 19:38:34,664 - INFO -   customers   19,494 filas
+2026-12-06 19:38:34,665 - INFO - Extrayendo entregas de viajes completados entre 2026-11-27 16:04:19.646555 y 2026-12-06 19:38:29.988401...
+2026-12-06 19:38:34,775 - INFO -   Extraídas 452 entregas (4 más esperan a que su viaje termine)
+2026-12-06 19:38:34,849 - INFO - Transformando 452 entregas...
+2026-12-06 19:38:34,866 - INFO -   Transformadas 452 entregas válidas
+2026-12-06 19:38:34,867 - INFO - Subiendo datos a tablas temporales de Snowflake...
+2026-12-06 19:38:39,110 - INFO -   STG_VEHICLE           200 filas en staging
+2026-12-06 19:38:42,656 - INFO -   STG_DRIVER            400 filas en staging
+2026-12-06 19:38:46,330 - INFO -   STG_ROUTE              50 filas en staging
+2026-12-06 19:38:50,392 - INFO -   STG_CUSTOMER       19,494 filas en staging
+2026-12-06 19:38:53,832 - INFO -   STG_DATE            1,461 filas en staging
+2026-12-06 19:38:57,247 - INFO -   STG_TIME            1,440 filas en staging
+2026-12-06 19:39:00,915 - INFO -   STG_DELIVERIES        452 filas en staging
+2026-12-06 19:39:00,916 - INFO - Cargando el modelo estrella (una transacción)...
+2026-12-06 19:39:01,805 - INFO -   dim_date: días nuevos                                0
+2026-12-06 19:39:02,468 - INFO -   dim_time: minutos nuevos                             0
+2026-12-06 19:39:03,171 - INFO -   dim_route: insertadas/actualizadas                   0
+2026-12-06 19:39:04,191 - INFO -   dim_customer: insertadas/actualizadas                0
+2026-12-06 19:39:06,417 - INFO -   dim_vehicle      {'corregidas_hoy': 0, 'versiones_cerradas': 1, 'versiones_nuevas': 1, 'actualizadas_tipo1': 0}
+2026-12-06 19:39:08,942 - INFO -   dim_driver       {'corregidas_hoy': 0, 'versiones_cerradas': 0, 'versiones_nuevas': 0, 'actualizadas_tipo1': 0}
+2026-12-06 19:39:11,078 - INFO -   fact_deliveries: entregas insertadas                 0
+2026-12-06 19:39:12,018 - INFO -   agg_daily_deliveries: días recalculados              0
+2026-12-06 19:39:13,221 - INFO - Transacción confirmada (COMMIT)
+2026-12-06 19:39:13,740 - INFO - Resumen guardado en C:\Users\ACER\OneDrive\Desktop\Estudio\Proyectos\Modulos\M2 - SQL\Proyecto Integrador\ProyectoM2_JuanPabloLuna\3. Documentación\evidencias\avance_3\cargas\resumen_20261206193829.json
+2026-12-06 19:39:14,037 - INFO - Conexiones cerradas
+2026-12-06 19:39:14,037 - INFO - ETL TERMINADO en 43.3 s | extraídas 452 | rechazadas 0 | cargadas 0
+2026-12-06 20:03:56,289 - INFO - ============================================================
+2026-12-06 20:03:56,289 - INFO - ETL FleetLogix - modo DIARIA - lote 20261206200356
+2026-12-06 20:03:56,289 - INFO - ============================================================
+2026-12-06 20:03:56,441 - INFO - Conectado a PostgreSQL (fleetlogix)
+2026-12-06 20:03:58,830 - INFO - Conectado a Snowflake (cuenta NW18763, rol SYSADMIN, warehouse FLEETLOGIX_WH)
+2026-12-06 20:03:59,056 - INFO - Extrayendo dimensiones de PostgreSQL...

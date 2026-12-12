@@ -1,0 +1,13 @@
+-- Query 2: Listar conductores con licencia próxima a vencer
+-- Fase: despues
+
+Sort  (cost=12.08..12.09 rows=6 width=29) (actual time=0.051..0.051 rows=7.00 loops=1)
+  Sort Key: license_expiry
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=5
+  ->  Seq Scan on drivers  (cost=0.00..12.00 rows=6 width=29) (actual time=0.007..0.048 rows=7.00 loops=1)
+        Filter: (license_expiry < (CURRENT_DATE + '30 days'::interval))
+        Rows Removed by Filter: 393
+        Buffers: shared hit=5
+Planning Time: 0.028 ms
+Execution Time: 0.056 ms

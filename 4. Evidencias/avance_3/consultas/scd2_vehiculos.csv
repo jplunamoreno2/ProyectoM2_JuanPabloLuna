@@ -1,0 +1,3 @@
+﻿vehicle_id,vehicle_key,placa,estado,desde,hasta,vigente
+8,8,NHO559,maintenance,1900-01-01,2026-12-05,False
+8,201,NHO559,active,2026-12-06,9999-12-31,True

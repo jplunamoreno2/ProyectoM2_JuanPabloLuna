@@ -1,0 +1,329 @@
+{
+  "region": "us-east-1",
+  "generado": "2026-12-08T12:18:10",
+  "rds": {
+    "DBInstanceIdentifier": "fleetlogix-db",
+    "DBInstanceClass": "db.t4g.micro",
+    "Engine": "postgres",
+    "EngineVersion": "18",
+    "MasterUsername": "fleetlogix_admin",
+    "AllocatedStorage": 20,
+    "MaxAllocatedStorage": 50,
+    "StorageType": "gp3",
+    "StorageEncrypted": true,
+    "PubliclyAccessible": false,
+    "MultiAZ": false,
+    "BackupRetentionPeriod": 7,
+    "PreferredBackupWindow": "08:00-09:00",
+    "PreferredMaintenanceWindow": "sun:09:30-sun:10:30",
+    "AutoMinorVersionUpgrade": true,
+    "CopyTagsToSnapshot": true,
+    "DeletionProtection": false,
+    "base_migrada": "fleetlogix"
+  },
+  "s3": {
+    "bucket": "fleetlogix-data-<ACCOUNT_ID>",
+    "acceso_publico": "bloqueado",
+    "encriptacion": "SSE-S3 (AES-256)",
+    "organizacion": "raw-data/<tabla>/year=AAAA/month=MM/day=DD/",
+    "ciclo_de_vida": [
+      {
+        "ID": "raw-data-a-glacier",
+        "Filter": {
+          "Prefix": "raw-data/"
+        },
+        "Status": "Enabled",
+        "Transitions": [
+          {
+            "Days": 90,
+            "StorageClass": "GLACIER"
+          }
+        ]
+      },
+      {
+        "ID": "logs-expiran",
+        "Filter": {
+          "Prefix": "logs/"
+        },
+        "Status": "Enabled",
+        "Expiration": {
+          "Days": 365
+        }
+      }
+    ]
+  },
+  "dynamodb": [
+    {
+      "tabla": "deliveries_status",
+      "llave_particion": "delivery_id",
+      "llave_orden": null,
+      "modo": "PAY_PER_REQUEST (on-demand)",
+      "ttl": null,
+      "pitr": true,
+      "encriptacion": "por defecto (llave de AWS)",
+      "uso": "Estado actual de cada entrega (pending / delivered). Lo lee la Lambda 1."
+    },
+    {
+      "tabla": "vehicle_tracking",
+      "llave_particion": "vehicle_id",
+      "llave_orden": "timestamp",
+      "modo": "PAY_PER_REQUEST (on-demand)",
+      "ttl": "expires_at",
+      "pitr": false,
+      "encriptacion": "por defecto (llave de AWS)",
+      "uso": "Cada cálculo de ETA con la posición del vehículo. Lo escribe la Lambda 2; TTL 7 días."
+    },
+    {
+      "tabla": "routes_waypoints",
+      "llave_particion": "route_id",
+      "llave_orden": null,
+      "modo": "PAY_PER_REQUEST (on-demand)",
+      "ttl": null,
+      "pitr": true,
+      "encriptacion": "por defecto (llave de AWS)",
+      "uso": "Puntos (lat, lon) de cada una de las 50 rutas. Lo lee la Lambda 3."
+    },
+    {
+      "tabla": "alerts_history",
+      "llave_particion": "vehicle_id",
+      "llave_orden": "timestamp",
+      "modo": "PAY_PER_REQUEST (on-demand)",
+      "ttl": "expires_at",
+      "pitr": false,
+      "encriptacion": "por defecto (llave de AWS)",
+      "uso": "Alertas de desvío. Lo escribe la Lambda 3; TTL 90 días."
+    }
+  ],
+  "sns": {
+    "tema": "fleetlogix-alerts",
+    "suscripcion_correo": "(definir FLEETLOGIX_ALERT_EMAIL)"
+  },
+  "lambdas": [
+    {
+      "nombre": "fleetlogix-verificar-entrega",
+      "archivo": "lambda_functions/verificar_entrega.py",
+      "handler": "verificar_entrega.lambda_handler",
+      "runtime": "python3.13",
+      "arquitectura": "arm64",
+      "memoria_mb": 128,
+      "timeout_s": 10,
+      "disparador": "POST /deliveries/verify",
+      "variables": {
+        "DELIVERIES_TABLE": "deliveries_status"
+      },
+      "rol": "fleetlogix-verificar-entrega-role",
+      "politica": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "dynamodb:GetItem"
+            ],
+            "Resource": [
+              "arn:aws:dynamodb:us-east-1:<ACCOUNT_ID>:table/deliveries_status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "fleetlogix-calcular-eta",
+      "archivo": "lambda_functions/calcular_eta.py",
+      "handler": "calcular_eta.lambda_handler",
+      "runtime": "python3.13",
+      "arquitectura": "arm64",
+      "memoria_mb": 128,
+      "timeout_s": 10,
+      "disparador": "POST /vehicles/eta",
+      "variables": {
+        "TRACKING_TABLE": "vehicle_tracking",
+        "ROAD_FACTOR": "1.0",
+        "TRACKING_TTL_DAYS": "7"
+      },
+      "rol": "fleetlogix-calcular-eta-role",
+      "politica": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "dynamodb:PutItem"
+            ],
+            "Resource": [
+              "arn:aws:dynamodb:us-east-1:<ACCOUNT_ID>:table/vehicle_tracking"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "fleetlogix-alerta-desvio",
+      "archivo": "lambda_functions/alerta_desvio.py",
+      "handler": "alerta_desvio.lambda_handler",
+      "runtime": "python3.13",
+      "arquitectura": "arm64",
+      "memoria_mb": 128,
+      "timeout_s": 10,
+      "disparador": "POST /tracking/location",
+      "variables": {
+        "ROUTES_TABLE": "routes_waypoints",
+        "ALERTS_TABLE": "alerts_history",
+        "SNS_TOPIC_ARN": "arn:aws:sns:us-east-1:<ACCOUNT_ID>:fleetlogix-alerts",
+        "DEVIATION_THRESHOLD_KM": "5",
+        "ALERT_COOLDOWN_MIN": "15"
+      },
+      "rol": "fleetlogix-alerta-desvio-role",
+      "politica": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "dynamodb:GetItem"
+            ],
+            "Resource": [
+              "arn:aws:dynamodb:us-east-1:<ACCOUNT_ID>:table/routes_waypoints"
+            ]
+          },
+          {
+            "Effect": "Allow",
+            "Action": [
+              "dynamodb:PutItem",
+              "dynamodb:Query"
+            ],
+            "Resource": [
+              "arn:aws:dynamodb:us-east-1:<ACCOUNT_ID>:table/alerts_history"
+            ]
+          },
+          {
+            "Effect": "Allow",
+            "Action": [
+              "sns:Publish"
+            ],
+            "Resource": [
+              "arn:aws:sns:us-east-1:<ACCOUNT_ID>:fleetlogix-alerts"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "fleetlogix-archivar-historico",
+      "archivo": "lambda_functions/archivar_historico.py",
+      "handler": "archivar_historico.lambda_handler",
+      "runtime": "python3.13",
+      "arquitectura": "arm64",
+      "memoria_mb": 256,
+      "timeout_s": 120,
+      "disparador": "EventBridge cron(0 6 * * ? *)  (01:00 Colombia)",
+      "variables": {
+        "HISTORICOS_BUCKET": "fleetlogix-data-<ACCOUNT_ID>",
+        "ARCHIVE_TABLES": "vehicle_tracking,alerts_history"
+      },
+      "rol": "fleetlogix-archivar-historico-role",
+      "politica": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "dynamodb:Scan"
+            ],
+            "Resource": [
+              "arn:aws:dynamodb:us-east-1:<ACCOUNT_ID>:table/vehicle_tracking",
+              "arn:aws:dynamodb:us-east-1:<ACCOUNT_ID>:table/alerts_history"
+            ]
+          },
+          {
+            "Effect": "Allow",
+            "Action": [
+              "s3:PutObject"
+            ],
+            "Resource": [
+              "arn:aws:s3:::fleetlogix-data-<ACCOUNT_ID>/raw-data/*"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "api_gateway": {
+    "nombre": "fleetlogix-api",
+    "tipo": "HTTP API",
+    "etapa": "$default (auto-deploy)",
+    "rutas": [
+      "POST /deliveries/verify",
+      "POST /vehicles/eta",
+      "POST /tracking/location"
+    ],
+    "limites": {
+      "ThrottlingBurstLimit": 100,
+      "ThrottlingRateLimit": 50
+    }
+  },
+  "eventbridge": {
+    "regla": "fleetlogix-archivar-diario",
+    "horario": "cron(0 6 * * ? *)",
+    "destino": "fleetlogix-archivar-historico"
+  },
+  "cloudwatch": {
+    "retencion_logs_dias": 14,
+    "alarmas": [
+      {
+        "nombre": "fleetlogix-verificar-entrega-errores",
+        "metrica": "AWS/Lambda Errors",
+        "condicion": "Sum GreaterThanOrEqualToThreshold 1 (1 x 300 s)",
+        "por_que": "La función falló al menos una vez en 5 minutos"
+      },
+      {
+        "nombre": "fleetlogix-calcular-eta-errores",
+        "metrica": "AWS/Lambda Errors",
+        "condicion": "Sum GreaterThanOrEqualToThreshold 1 (1 x 300 s)",
+        "por_que": "La función falló al menos una vez en 5 minutos"
+      },
+      {
+        "nombre": "fleetlogix-alerta-desvio-errores",
+        "metrica": "AWS/Lambda Errors",
+        "condicion": "Sum GreaterThanOrEqualToThreshold 1 (1 x 300 s)",
+        "por_que": "La función falló al menos una vez en 5 minutos"
+      },
+      {
+        "nombre": "fleetlogix-archivar-historico-errores",
+        "metrica": "AWS/Lambda Errors",
+        "condicion": "Sum GreaterThanOrEqualToThreshold 1 (1 x 300 s)",
+        "por_que": "La función falló al menos una vez en 5 minutos"
+      },
+      {
+        "nombre": "fleetlogix-lambda-throttles",
+        "metrica": "AWS/Lambda Throttles",
+        "condicion": "Sum GreaterThanOrEqualToThreshold 1 (1 x 300 s)",
+        "por_que": "AWS rechazó invocaciones por exceso de concurrencia: se pierden eventos de la app"
+      },
+      {
+        "nombre": "fleetlogix-api-5xx",
+        "metrica": "AWS/ApiGateway 5xx",
+        "condicion": "Sum GreaterThanOrEqualToThreshold 5 (1 x 300 s)",
+        "por_que": "La API devolvió 5 o más errores de servidor en 5 minutos: la app no puede reportar"
+      },
+      {
+        "nombre": "fleetlogix-alerta-desvio-duracion",
+        "metrica": "AWS/Lambda Duration",
+        "condicion": "Average GreaterThanThreshold 2000 (3 x 300 s)",
+        "por_que": "La función de tiempo real tarda más de 2 s en promedio durante 15 minutos"
+      },
+      {
+        "nombre": "fleetlogix-rds-cpu",
+        "metrica": "AWS/RDS CPUUtilization",
+        "condicion": "Average GreaterThanThreshold 80 (3 x 300 s)",
+        "por_que": "RDS al 80% de CPU por 15 minutos; en una t4g también gasta créditos de CPU"
+      },
+      {
+        "nombre": "fleetlogix-rds-disco",
+        "metrica": "AWS/RDS FreeStorageSpace",
+        "condicion": "Minimum LessThanThreshold 2147483648 (1 x 300 s)",
+        "por_que": "Quedan menos de 2 GB libres en la base"
+      }
+    ]
+  }
+}

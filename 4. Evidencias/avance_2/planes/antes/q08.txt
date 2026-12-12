@@ -1,0 +1,16 @@
+-- Query 8: Análisis de entregas retrasadas por día de la semana
+-- Fase: antes
+
+GroupAggregate  (cost=20159.97..22743.90 rows=44938 width=144) (actual time=82.306..97.894 rows=7.00 loops=1)
+  Group Key: (EXTRACT(dow FROM scheduled_datetime)), (to_char(scheduled_datetime, 'Day'::text))
+  Buffers: shared hit=7292
+  ->  Sort  (cost=20159.97..20272.31 rows=44938 width=80) (actual time=81.156..82.369 rows=44802.00 loops=1)
+        Sort Key: (EXTRACT(dow FROM scheduled_datetime)), (to_char(scheduled_datetime, 'Day'::text))
+        Sort Method: quicksort  Memory: 3466kB
+        Buffers: shared hit=7292
+        ->  Seq Scan on deliveries d  (cost=0.00..15516.69 rows=44938 width=80) (actual time=43.616..71.643 rows=44802.00 loops=1)
+              Filter: (((delivery_status)::text = 'delivered'::text) AND (scheduled_datetime >= (CURRENT_DATE - '90 days'::interval)))
+              Rows Removed by Filter: 355198
+              Buffers: shared hit=7292
+Planning Time: 0.122 ms
+Execution Time: 98.120 ms

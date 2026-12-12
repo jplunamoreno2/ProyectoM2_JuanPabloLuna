@@ -1,0 +1,168 @@
+{
+  "version": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit",
+  "configuracion": {
+    "max_parallel_workers_per_gather": "0",
+    "random_page_cost": "1.1",
+    "work_mem": "4MB",
+    "shared_buffers": "128MB",
+    "effective_cache_size": "4GB"
+  },
+  "tablas": [
+    {
+      "tabla": "vehicles",
+      "filas": 200,
+      "tamano_total": "88 kB"
+    },
+    {
+      "tabla": "drivers",
+      "filas": 400,
+      "tamano_total": "136 kB"
+    },
+    {
+      "tabla": "routes",
+      "filas": 50,
+      "tamano_total": "40 kB"
+    },
+    {
+      "tabla": "trips",
+      "filas": 100000,
+      "tamano_total": "20 MB"
+    },
+    {
+      "tabla": "deliveries",
+      "filas": 400000,
+      "tamano_total": "111 MB"
+    },
+    {
+      "tabla": "maintenance",
+      "filas": 5000,
+      "tamano_total": "856 kB"
+    }
+  ],
+  "indices": [
+    {
+      "tabla": "deliveries",
+      "indice": "deliveries_pkey",
+      "definicion": "CREATE UNIQUE INDEX deliveries_pkey ON public.deliveries USING btree (delivery_id)",
+      "tamano": "8792 kB"
+    },
+    {
+      "tabla": "deliveries",
+      "indice": "deliveries_tracking_number_key",
+      "definicion": "CREATE UNIQUE INDEX deliveries_tracking_number_key ON public.deliveries USING btree (tracking_number)",
+      "tamano": "12 MB"
+    },
+    {
+      "tabla": "deliveries",
+      "indice": "idx_deliveries_status",
+      "definicion": "CREATE INDEX idx_deliveries_status ON public.deliveries USING btree (delivery_status)",
+      "tamano": "2552 kB"
+    },
+    {
+      "tabla": "deliveries",
+      "indice": "idx_pi_deliveries_delivered_sched",
+      "definicion": "CREATE INDEX idx_pi_deliveries_delivered_sched ON public.deliveries USING btree (scheduled_datetime) INCLUDE (delivered_datetime) WHERE ((delivery_status)::text = 'delivered'::text)",
+      "tamano": "12 MB"
+    },
+    {
+      "tabla": "deliveries",
+      "indice": "idx_pi_deliveries_trip_cover",
+      "definicion": "CREATE INDEX idx_pi_deliveries_trip_cover ON public.deliveries USING btree (trip_id) INCLUDE (delivery_id, package_weight_kg, scheduled_datetime, delivered_datetime)",
+      "tamano": "19 MB"
+    },
+    {
+      "tabla": "drivers",
+      "indice": "drivers_employee_code_key",
+      "definicion": "CREATE UNIQUE INDEX drivers_employee_code_key ON public.drivers USING btree (employee_code)",
+      "tamano": "16 kB"
+    },
+    {
+      "tabla": "drivers",
+      "indice": "drivers_license_number_key",
+      "definicion": "CREATE UNIQUE INDEX drivers_license_number_key ON public.drivers USING btree (license_number)",
+      "tamano": "40 kB"
+    },
+    {
+      "tabla": "drivers",
+      "indice": "drivers_pkey",
+      "definicion": "CREATE UNIQUE INDEX drivers_pkey ON public.drivers USING btree (driver_id)",
+      "tamano": "16 kB"
+    },
+    {
+      "tabla": "maintenance",
+      "indice": "maintenance_pkey",
+      "definicion": "CREATE UNIQUE INDEX maintenance_pkey ON public.maintenance USING btree (maintenance_id)",
+      "tamano": "128 kB"
+    },
+    {
+      "tabla": "routes",
+      "indice": "routes_pkey",
+      "definicion": "CREATE UNIQUE INDEX routes_pkey ON public.routes USING btree (route_id)",
+      "tamano": "16 kB"
+    },
+    {
+      "tabla": "routes",
+      "indice": "routes_route_code_key",
+      "definicion": "CREATE UNIQUE INDEX routes_route_code_key ON public.routes USING btree (route_code)",
+      "tamano": "16 kB"
+    },
+    {
+      "tabla": "trips",
+      "indice": "idx_pi_trips_departure_cover",
+      "definicion": "CREATE INDEX idx_pi_trips_departure_cover ON public.trips USING btree (departure_datetime) INCLUDE (trip_id, route_id, driver_id, fuel_consumed_liters)",
+      "tamano": "4864 kB"
+    },
+    {
+      "tabla": "trips",
+      "indice": "idx_pi_trips_status",
+      "definicion": "CREATE INDEX idx_pi_trips_status ON public.trips USING btree (status)",
+      "tamano": "704 kB"
+    },
+    {
+      "tabla": "trips",
+      "indice": "idx_pi_trips_vehicle_completed",
+      "definicion": "CREATE INDEX idx_pi_trips_vehicle_completed ON public.trips USING btree (vehicle_id) INCLUDE (route_id) WHERE ((status)::text = 'completed'::text)",
+      "tamano": "2224 kB"
+    },
+    {
+      "tabla": "trips",
+      "indice": "idx_trips_departure",
+      "definicion": "CREATE INDEX idx_trips_departure ON public.trips USING btree (departure_datetime)",
+      "tamano": "2176 kB"
+    },
+    {
+      "tabla": "trips",
+      "indice": "trips_pkey",
+      "definicion": "CREATE UNIQUE INDEX trips_pkey ON public.trips USING btree (trip_id)",
+      "tamano": "2208 kB"
+    },
+    {
+      "tabla": "vehicles",
+      "indice": "idx_vehicles_status",
+      "definicion": "CREATE INDEX idx_vehicles_status ON public.vehicles USING btree (status)",
+      "tamano": "16 kB"
+    },
+    {
+      "tabla": "vehicles",
+      "indice": "vehicles_license_plate_key",
+      "definicion": "CREATE UNIQUE INDEX vehicles_license_plate_key ON public.vehicles USING btree (license_plate)",
+      "tamano": "16 kB"
+    },
+    {
+      "tabla": "vehicles",
+      "indice": "vehicles_pkey",
+      "definicion": "CREATE UNIQUE INDEX vehicles_pkey ON public.vehicles USING btree (vehicle_id)",
+      "tamano": "16 kB"
+    }
+  ],
+  "fase": "despues",
+  "fecha_ejecucion": "2026-12-06T13:23:28",
+  "repeticiones": 5,
+  "indices_del_proyecto": [
+    "idx_pi_deliveries_delivered_sched",
+    "idx_pi_deliveries_trip_cover",
+    "idx_pi_trips_departure_cover",
+    "idx_pi_trips_status",
+    "idx_pi_trips_vehicle_completed"
+  ]
+}

@@ -1,0 +1,7 @@
+﻿Alternativa,Cálculo,USD extra al mes
+API Gateway REST API en vez de HTTP API,"2.68 M × USD 3,50 en vez de 1,00",6.710431166666667
+Kinesis Data Streams para el GPS (1 shard aprovisionado),"USD 0,015 por hora de shard × 730 h + unidades PUT",10.980925846
+RDS db.t3.micro en vez de db.t4g.micro,"(0,018 - 0,016) USD/h × 730 h",1.4599999999999989
+RDS Multi-AZ (una réplica en otra zona),duplica la instancia y el disco,13.98
+RDS con acceso público (como la plantilla),"IPv4 pública: USD 0,005 por hora",3.65
+Una posición GPS por archivo en S3 (en vez de 1 archivo diario),"2.21 M PUT × USD 0,005 por 1.000",11.044945

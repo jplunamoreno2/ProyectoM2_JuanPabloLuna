@@ -1,0 +1,4 @@
+﻿Caso,Plantilla,Plantilla: respuesta,Mi versión,Mi versión: respuesta
+"1. En la ruta, entre dos puntos",500,unsupported operand type(s) for -: 'decimal.Decimal' and 'float',200,"desviado=False, km=0.0, aviso=False"
+2. Desviado 20 km,500,unsupported operand type(s) for -: 'decimal.Decimal' and 'float',200,"desviado=True, km=20.0, aviso=True"
+3. Sigue desviado un minuto después,500,unsupported operand type(s) for -: 'decimal.Decimal' and 'float',200,"desviado=True, km=20.25, aviso=False"

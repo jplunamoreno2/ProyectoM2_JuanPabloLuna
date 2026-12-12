@@ -1,0 +1,10 @@
+﻿Servicio,Volumen mensual,USD sin capa gratuita,USD con capa gratuita permanente
+RDS PostgreSQL,db.t4g.micro 730 h + 20 GB gp3 (backups de 7 días incluidos),13.98,13.98
+API Gateway,2.68 M peticiones HTTP API,2.6841724666666673,2.6841724666666673
+Lambda,"2.68 M invocaciones, 33,777 GB-s",0.9872048229215002,0.3368404933333335
+DynamoDB,"0.45 M escrituras, 1.35 M lecturas, 66 MB",0.47176489632999674,0.45516770407999674
+S3,"2.45 GB al cabo de un año, 60 PUT al mes",0.056543068929000004,0.056543068929000004
+SNS,736 correos de alerta,0.014726593333333338,0.0
+CloudWatch,"9 alarmas, 1.34 GB de logs",1.5911821351666666,0.0201315185
+"EventBridge, IAM, KMS, Budgets","regla programada, roles, llave administrada por AWS, 1 presupuesto",0.0,0.0
+TOTAL,,19.785593983347162,17.532855251508998

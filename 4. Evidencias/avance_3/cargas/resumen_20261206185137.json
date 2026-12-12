@@ -1,0 +1,176 @@
+{
+  "modo": "completa",
+  "records_extracted": 399996,
+  "records_transformed": 399996,
+  "records_rejected": 0,
+  "records_loaded": 399996,
+  "rechazados_por_motivo": {},
+  "dimensiones": {
+    "dim_vehicle_fuente": 200,
+    "dim_driver_fuente": 400,
+    "dim_route_fuente": 50,
+    "dim_customer_fuente": 19494,
+    "dim_date_fuente": 1461,
+    "dim_time_fuente": 1440,
+    "dim_date_nuevas": 1461,
+    "dim_time_nuevas": 1440,
+    "dim_route_cambios": 50,
+    "dim_customer_cambios": 19494,
+    "dim_vehicle": {
+      "corregidas_hoy": 0,
+      "versiones_cerradas": 0,
+      "versiones_nuevas": 200,
+      "actualizadas_tipo1": 0
+    },
+    "dim_driver": {
+      "corregidas_hoy": 0,
+      "versiones_cerradas": 0,
+      "versiones_nuevas": 400,
+      "actualizadas_tipo1": 0
+    }
+  },
+  "errors": 0,
+  "entregas_en_viajes_en_curso": 4,
+  "entregas_antes_de_lo_programado": 171614,
+  "hechos_ya_cargados_omitidos": 0,
+  "hechos_sin_dimension": 0,
+  "dias_totalizados": 731,
+  "duracion_segundos": 60.8,
+  "batch_id": 20261206185137,
+  "inicio": "2026-12-06T18:51:37.931902",
+  "watermark_to": "2026-11-28T16:04:19.646555",
+  "hechos_estadisticas": {
+    "package_weight_kg": {
+      "count": 399996.0,
+      "mean": 469.43,
+      "std": 516.88,
+      "min": 0.5,
+      "25%": 116.47,
+      "50%": 295.85,
+      "75%": 629.21,
+      "max": 4212.42
+    },
+    "distance_share_km": {
+      "count": 399996.0,
+      "mean": 142.62,
+      "std": 82.98,
+      "min": 15.35,
+      "25%": 93.86,
+      "50%": 119.96,
+      "75%": 171.76,
+      "max": 572.03
+    },
+    "fuel_share_liters": {
+      "count": 399996.0,
+      "mean": 33.72,
+      "std": 26.18,
+      "min": 0.46,
+      "25%": 15.08,
+      "50%": 28.1,
+      "75%": 42.7,
+      "max": 242.13
+    },
+    "delivery_time_minutes": {
+      "count": 399996.0,
+      "mean": 467.99,
+      "std": 245.45,
+      "min": 13.0,
+      "25%": 334.0,
+      "50%": 404.0,
+      "75%": 516.0,
+      "max": 1324.0
+    },
+    "delay_minutes": {
+      "count": 399996.0,
+      "mean": 10.6,
+      "std": 19.75,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 3.0,
+      "75%": 13.0,
+      "max": 150.0
+    },
+    "deliveries_per_hour": {
+      "count": 399996.0,
+      "mean": 0.7,
+      "std": 0.68,
+      "min": 0.09,
+      "25%": 0.37,
+      "50%": 0.55,
+      "75%": 0.72,
+      "max": 6.08
+    },
+    "fuel_efficiency_km_per_liter": {
+      "count": 399996.0,
+      "mean": 5.53,
+      "std": 3.41,
+      "min": 2.32,
+      "25%": 2.99,
+      "50%": 4.23,
+      "75%": 7.8,
+      "max": 33.61
+    },
+    "cost_per_delivery": {
+      "count": 399996.0,
+      "mean": 188041.15,
+      "std": 140396.33,
+      "min": 2325.0,
+      "25%": 91100.0,
+      "50%": 158075.0,
+      "75%": 234200.0,
+      "max": 1293150.0
+    },
+    "revenue_per_delivery": {
+      "count": 399996.0,
+      "mean": 254713.6,
+      "std": 258440.27,
+      "min": 20250.0,
+      "25%": 78235.0,
+      "50%": 167925.0,
+      "75%": 334606.25,
+      "max": 2126210.0
+    }
+  },
+  "hechos_pct_a_tiempo": 91.37,
+  "hechos_rango_fechas": [
+    20241128,
+    20261128
+  ],
+  "totales": {
+    "distancia_km": 57047873.28,
+    "combustible_litros": 13488828.39,
+    "costo_cop": 75215706899.66,
+    "ingreso_cop": 101884421605.0
+  },
+  "dimensiones_distribucion": {
+    "vehicle_status": {
+      "active": 181,
+      "maintenance": 19
+    },
+    "driver_performance": {
+      "Alto": 126,
+      "Bajo": 126,
+      "Medio": 126,
+      "Sin datos": 22
+    },
+    "route_type": {
+      "Nacional": 28,
+      "Regional Andina": 18,
+      "Regional Caribe": 4
+    },
+    "route_difficulty": {
+      "Medio": 33,
+      "Difícil": 13,
+      "Fácil": 4
+    },
+    "customer_type": {
+      "Individual": 19494
+    },
+    "customer_category": {
+      "Regular": 10865,
+      "Premium": 4424,
+      "Ocasional": 4205
+    },
+    "festivos_en_calendario": 71
+  }
+}

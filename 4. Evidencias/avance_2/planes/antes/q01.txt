@@ -1,0 +1,15 @@
+-- Query 1: Contar vehículos por tipo
+-- Fase: antes
+
+Sort  (cost=5.08..5.09 rows=4 width=19) (actual time=0.040..0.040 rows=4.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=2
+  ->  HashAggregate  (cost=5.00..5.04 rows=4 width=19) (actual time=0.037..0.038 rows=4.00 loops=1)
+        Group Key: vehicle_type
+        Batches: 1  Memory Usage: 32kB
+        Buffers: shared hit=2
+        ->  Seq Scan on vehicles  (cost=0.00..4.00 rows=200 width=11) (actual time=0.005..0.011 rows=200.00 loops=1)
+              Buffers: shared hit=2
+Planning Time: 0.031 ms
+Execution Time: 0.050 ms

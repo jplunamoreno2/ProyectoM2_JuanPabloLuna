@@ -1,0 +1,2 @@
+﻿trip_id,vehicle_id,driver_id,route_id,route_code,origin_city,destination_city,distance_km,estimated_duration_hours,departure_datetime
+99998,20,305,45,R045,Cartagena,Cali,1119.03,15.38,2026-11-27 23:20:00

@@ -1,0 +1,11 @@
+-- Query 3: Total de viajes por estado
+-- Fase: antes
+
+HashAggregate  (cost=2531.00..2531.01 rows=1 width=18) (actual time=21.791..21.792 rows=2.00 loops=1)
+  Group Key: status
+  Batches: 1  Memory Usage: 32kB
+  Buffers: shared hit=1031
+  ->  Seq Scan on trips  (cost=0.00..2031.00 rows=100000 width=10) (actual time=0.008..4.228 rows=100000.00 loops=1)
+        Buffers: shared hit=1031
+Planning Time: 0.072 ms
+Execution Time: 21.817 ms

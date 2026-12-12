@@ -1,0 +1,60 @@
+-- Query 9: Costo de mantenimiento por kilómetro recorrido (versión corregida)
+-- Fase: antes
+
+Sort  (cost=3506.27..3506.28 rows=4 width=179) (actual time=32.629..32.632 rows=4.00 loops=1)
+  Sort Key: (round((sum(mv.costo_mantenimiento_total) / NULLIF(sum(vv.km_totales), '0'::numeric)), 2)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=1120
+  ->  GroupAggregate  (cost=3505.56..3506.23 rows=4 width=179) (actual time=32.575..32.627 rows=4.00 loops=1)
+        Group Key: v.vehicle_type
+        Buffers: shared hit=1120
+        ->  Sort  (cost=3505.56..3505.61 rows=22 width=95) (actual time=32.546..32.552 rows=200.00 loops=1)
+              Sort Key: v.vehicle_type
+              Sort Method: quicksort  Memory: 39kB
+              Buffers: shared hit=1120
+              ->  Hash Join  (cost=3500.35..3505.06 rows=22 width=95) (actual time=32.428..32.492 rows=200.00 loops=1)
+                    Hash Cond: (v.vehicle_id = vv.vehicle_id)
+                    Buffers: shared hit=1120
+                    ->  Hash Join  (cost=178.01..182.54 rows=67 width=59) (actual time=0.995..1.035 rows=200.00 loops=1)
+                          Hash Cond: (v.vehicle_id = mv.vehicle_id)
+                          Buffers: shared hit=88
+                          ->  Seq Scan on vehicles v  (cost=0.00..4.00 rows=200 width=15) (actual time=0.008..0.016 rows=200.00 loops=1)
+                                Buffers: shared hit=2
+                          ->  Hash  (cost=177.17..177.17 rows=67 width=44) (actual time=0.984..0.984 rows=200.00 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 20kB
+                                Buffers: shared hit=86
+                                ->  Subquery Scan on mv  (cost=173.50..177.17 rows=67 width=44) (actual time=0.917..0.963 rows=200.00 loops=1)
+                                      Buffers: shared hit=86
+                                      ->  HashAggregate  (cost=173.50..176.50 rows=67 width=44) (actual time=0.917..0.955 rows=200.00 loops=1)
+                                            Group Key: m.vehicle_id
+                                            Filter: (sum(m.cost) > '0'::numeric)
+                                            Batches: 1  Memory Usage: 96kB
+                                            Buffers: shared hit=86
+                                            ->  Seq Scan on maintenance m  (cost=0.00..136.00 rows=5000 width=12) (actual time=0.002..0.173 rows=5000.00 loops=1)
+                                                  Buffers: shared hit=86
+                    ->  Hash  (cost=3321.52..3321.52 rows=66 width=44) (actual time=31.429..31.430 rows=200.00 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 19kB
+                          Buffers: shared hit=1032
+                          ->  Subquery Scan on vv  (cost=3317.88..3321.52 rows=66 width=44) (actual time=31.356..31.403 rows=200.00 loops=1)
+                                Buffers: shared hit=1032
+                                ->  HashAggregate  (cost=3317.88..3320.86 rows=66 width=44) (actual time=31.356..31.392 rows=200.00 loops=1)
+                                      Group Key: t.vehicle_id
+                                      Filter: (sum(r.distance_km) > '0'::numeric)
+                                      Batches: 1  Memory Usage: 96kB
+                                      Buffers: shared hit=1032
+                                      ->  Hash Join  (cost=2.12..2567.88 rows=100000 width=11) (actual time=0.023..19.290 rows=99999.00 loops=1)
+                                            Hash Cond: (t.route_id = r.route_id)
+                                            Buffers: shared hit=1032
+                                            ->  Seq Scan on trips t  (cost=0.00..2281.00 rows=100000 width=8) (actual time=0.006..9.134 rows=99999.00 loops=1)
+                                                  Filter: ((status)::text = 'completed'::text)
+                                                  Rows Removed by Filter: 1
+                                                  Buffers: shared hit=1031
+                                            ->  Hash  (cost=1.50..1.50 rows=50 width=11) (actual time=0.013..0.013 rows=50.00 loops=1)
+                                                  Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                                                  Buffers: shared hit=1
+                                                  ->  Seq Scan on routes r  (cost=0.00..1.50 rows=50 width=11) (actual time=0.004..0.008 rows=50.00 loops=1)
+                                                        Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.300 ms
+Execution Time: 32.716 ms
